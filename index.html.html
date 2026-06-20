@@ -1,0 +1,1623 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Phrasal Quest - Master English Phrasal Verbs</title>
+    <!-- Tailwind CSS for robust mobile-first layout engine -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Font: Fredoka (friendly gaming headers) and Inter (highly readable text body) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f3f8fe;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .heading-font {
+            font-family: 'Fredoka', sans-serif;
+        }
+        /* Custom 3D-like tactile buttons (Duolingo Style) */
+        .btn-3d-green {
+            transform: translateY(0);
+            transition: all 0.1s ease;
+            box-shadow: 0 4px 0 #15803d;
+        }
+        .btn-3d-green:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #15803d;
+        }
+        .btn-3d-indigo {
+            transform: translateY(0);
+            transition: all 0.1s ease;
+            box-shadow: 0 4px 0 #4338ca;
+        }
+        .btn-3d-indigo:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #4338ca;
+        }
+        .btn-3d-rose {
+            transform: translateY(0);
+            transition: all 0.1s ease;
+            box-shadow: 0 4px 0 #be123c;
+        }
+        .btn-3d-rose:active {
+            transform: translateY(3px);
+            box-shadow: 0 1px 0 #be123c;
+        }
+        /* Card Flip Styles with optimized perspective on mobile viewport */
+        .flip-card {
+            background-color: transparent;
+            perspective: 1000px;
+        }
+        .flip-card-inner {
+            position: relative;
+            width: 100%;
+            height: 100%;
+            text-align: center;
+            transition: transform 0.5s;
+            transform-style: preserve-3d;
+        }
+        .flip-card.flipped .flip-card-inner {
+            transform: rotateY(180deg);
+        }
+        .flip-card-front, .flip-card-back {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            -webkit-backface-visibility: hidden;
+            backface-visibility: hidden;
+            border-radius: 1.5rem;
+        }
+        .flip-card-back {
+            transform: rotateY(180deg);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between overflow-x-hidden text-slate-800">
+
+    <!-- NAVIGATION BAR -->
+    <nav class="bg-white border-b-2 border-sky-100 sticky top-0 z-40 shadow-sm">
+        <div class="max-w-6xl mx-auto px-4 py-2.5 sm:py-3.5 flex justify-between items-center">
+            <!-- Brand Logo -->
+            <div class="flex items-center space-x-2 cursor-pointer" onclick="app.navigateTo('map')">
+                <div class="bg-gradient-to-r from-emerald-400 to-teal-500 text-white p-2 rounded-xl shadow-md">
+                    <i class="fa-solid fa-compass-drafting fa-lg"></i>
+                </div>
+                <span class="heading-font text-xl sm:text-2xl font-bold bg-gradient-to-r from-teal-600 to-sky-600 bg-clip-text text-transparent">Phrasal Quest</span>
+            </div>
+
+            <!-- Global User Stats Dashboard Bar -->
+            <div class="flex items-center space-x-2 sm:space-x-4">
+                <!-- Streak Badge -->
+                <div class="flex items-center space-x-1 sm:space-x-1.5 bg-orange-50 text-orange-600 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full border border-orange-200 shadow-sm" title="Your Daily Learning Streak!">
+                    <i class="fa-solid fa-fire text-base sm:text-lg animate-pulse"></i>
+                    <span id="global-streak" class="font-bold text-xs sm:text-sm">0 Days</span>
+                </div>
+
+                <!-- XP Indicator -->
+                <div class="flex items-center space-x-1 sm:space-x-1.5 bg-emerald-50 text-emerald-600 px-2 sm:px-3 py-1 sm:py-1.5 rounded-full border border-emerald-200 shadow-sm" title="Total Experience Points">
+                    <i class="fa-solid fa-bolt text-base sm:text-lg"></i>
+                    <span id="global-xp" class="font-bold text-xs sm:text-sm">0 XP</span>
+                </div>
+
+                <!-- Active Level Profile Indicator -->
+                <div class="hidden md:flex items-center space-x-2 bg-sky-50 text-sky-700 border border-sky-200 px-3 py-1.5 rounded-full" title="Your Current Rank">
+                    <i class="fa-solid fa-award"></i>
+                    <span id="global-rank" class="text-xs font-bold uppercase tracking-wider">Beginner</span>
+                </div>
+                
+                <!-- Toggle Dashboard -->
+                <button onclick="app.navigateTo('dashboard')" class="bg-slate-100 hover:bg-slate-200 p-2 sm:p-2.5 rounded-full transition-all text-slate-600" title="View Dashboard and Analytics">
+                    <i class="fa-solid fa-chart-line text-base sm:text-lg"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- MAIN INTERACTIVE CONTAINER -->
+    <main class="flex-grow max-w-6xl w-full mx-auto px-4 py-4 sm:py-6">
+        
+        <!-- ================= WORLD MAP VIEW (HOME) ================= -->
+        <section id="view-map" class="view-section space-y-6 sm:space-y-8">
+            <div class="bg-gradient-to-r from-sky-400 via-blue-500 to-indigo-600 rounded-3xl p-5 sm:p-8 text-white shadow-xl relative overflow-hidden">
+                <div class="absolute right-0 bottom-0 opacity-10 translate-x-10 translate-y-10">
+                    <i class="fa-solid fa-graduation-cap text-[12rem]"></i>
+                </div>
+                <div class="max-w-xl space-y-2 sm:space-y-3 z-10 relative">
+                    <span class="bg-white/20 text-white text-[10px] sm:text-xs font-bold uppercase tracking-widest px-2.5 py-1 rounded-full border border-white/20">Master B1 English</span>
+                    <h1 class="heading-font text-2xl sm:text-4xl font-bold">Your Ultimate Phrasal Verb Adventure!</h1>
+                    <p class="text-sky-100 text-xs sm:text-sm leading-relaxed">Boost your confidence, ace exams, and speak English fluently with our interactive levels made specifically for teens!</p>
+                    <div class="flex flex-wrap gap-2 pt-2">
+                        <button onclick="app.navigateTo('dashboard')" class="bg-white text-indigo-700 font-bold px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm shadow hover:bg-sky-50 transition-all">
+                            <i class="fa-solid fa-trophy mr-1"></i> My Badges
+                        </button>
+                        <button onclick="app.navigateTo('review')" class="bg-indigo-700 text-white font-bold px-3 sm:px-4 py-2 rounded-xl text-xs sm:text-sm border border-indigo-500 hover:bg-indigo-800 transition-all flex items-center gap-1.5">
+                            <i class="fa-solid fa-rotate mr-1"></i> Practice Box (<span id="review-count-badge">0</span>)
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Worlds Grid -->
+            <div>
+                <h2 class="heading-font text-xl sm:text-2xl font-bold text-slate-800 mb-4 sm:mb-6 flex items-center">
+                    <i class="fa-solid fa-map-location-dot mr-3 text-indigo-500"></i>Choose Your Quest World
+                </h2>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6" id="worlds-container">
+                    <!-- Dynamic thematic worlds will be appended here by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= FLASHCARD DECK VIEW ================= -->
+        <section id="view-flashcards" class="view-section hidden max-w-2xl mx-auto space-y-4 sm:space-y-6">
+            <div class="flex justify-between items-center bg-white p-3 sm:p-4 rounded-2xl border border-slate-100 shadow-sm">
+                <button onclick="app.navigateTo('map')" class="text-slate-500 hover:text-indigo-600 transition-all font-semibold flex items-center text-xs sm:text-sm gap-1">
+                    <i class="fa-solid fa-arrow-left"></i> Back to Map
+                </button>
+                <div class="text-right">
+                    <span id="flashcards-world-title" class="text-[10px] sm:text-xs font-bold uppercase tracking-wider text-indigo-500">Everyday Life</span>
+                    <p class="text-xs sm:text-sm text-slate-500 font-medium">Card <span id="flashcard-index">1</span> of <span id="flashcard-total">15</span></p>
+                </div>
+            </div>
+
+            <!-- Interactive Flashcard Flipping Container -->
+            <div class="flip-card w-full h-[26rem] sm:h-[28rem] cursor-pointer" id="active-flashcard" onclick="app.flipActiveCard()">
+                <div class="flip-card-inner h-full shadow-lg rounded-3xl border-2 border-slate-100">
+                    
+                    <!-- FRONT: Phrasal Verb & Basic Info -->
+                    <div class="flip-card-front bg-white flex flex-col justify-between p-6 sm:p-8 text-center border-b-8 border-indigo-500">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] bg-indigo-50 text-indigo-600 font-bold px-2.5 py-1 rounded-full uppercase tracking-wider">Concept Card</span>
+                            <button id="card-speak-btn" onclick="event.stopPropagation(); app.speakText(document.getElementById('card-phrasal').innerText)" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-600 p-2.5 sm:p-3 rounded-full transition-all" title="Pronounce Verb">
+                                <i class="fa-solid fa-volume-high text-base"></i>
+                            </button>
+                        </div>
+                        <div class="space-y-3 sm:space-y-4 my-auto">
+                            <h2 id="card-phrasal" class="heading-font text-3xl sm:text-4xl font-extrabold text-indigo-600 leading-tight">Wake up</h2>
+                            <p id="card-pronunciation-guide" class="text-slate-400 font-mono text-sm">/weɪk ʌp/</p>
+                            <span class="text-xs text-slate-400 inline-block bg-slate-50 px-3 py-1 rounded-full border border-slate-100">Tap card to reveal definition & tips!</span>
+                        </div>
+                        <div class="text-[10px] text-slate-300 font-bold tracking-widest uppercase">
+                            Phrasal Quest Academy
+                        </div>
+                    </div>
+
+                    <!-- BACK: Full definitions, examples, context tips -->
+                    <div class="flip-card-back bg-indigo-600 text-white flex flex-col justify-between p-5 sm:p-6 text-left border-b-8 border-emerald-400 overflow-y-auto">
+                        <div class="flex justify-between items-center">
+                            <span class="text-[10px] bg-white/20 text-white font-bold px-2.5 py-1 rounded-full uppercase">Definition Deck</span>
+                            <button onclick="event.stopPropagation(); app.speakText(document.getElementById('card-back-phrasal').innerText)" class="bg-white/20 hover:bg-white/30 text-white p-2 rounded-full transition-all">
+                                <i class="fa-solid fa-volume-high text-xs"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="space-y-2 sm:space-y-3.5 my-auto">
+                            <h3 id="card-back-phrasal" class="heading-font text-xl sm:text-2xl font-bold">Wake up</h3>
+                            <p id="card-meaning" class="text-sky-100 text-xs sm:text-sm leading-relaxed font-medium">To stop sleeping and open your eyes.</p>
+                            
+                            <hr class="border-indigo-500/50">
+                            
+                            <span class="text-[10px] text-indigo-200 uppercase font-bold tracking-wider block">B1 Example Sentence</span>
+                            <p id="card-example" class="text-white italic text-xs sm:text-sm leading-relaxed font-semibold bg-indigo-700/40 p-2 rounded-lg">"I wake up at 7 AM every weekday."</p>
+                            
+                            <div class="bg-indigo-800/65 p-2.5 sm:p-3 rounded-xl border border-indigo-400/30">
+                                <span class="text-[10px] text-emerald-300 font-bold uppercase tracking-wider block mb-0.5">💡 Professional Usage Tip</span>
+                                <p id="card-tip" class="text-[11px] text-sky-100 leading-normal">Usually used before getting out of bed. "Get up" comes next!</p>
+                            </div>
+                        </div>
+
+                        <div class="text-center text-[10px] text-indigo-200 font-bold mt-1">
+                            Tap to flip back to front
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Flashcards Navigation Controls -->
+            <div class="flex justify-between items-center gap-3">
+                <button onclick="app.prevFlashcard()" id="btn-prev-card" class="bg-white hover:bg-slate-50 border border-slate-200 px-4 py-3 rounded-2xl font-bold text-slate-700 flex-1 transition-all flex items-center justify-center gap-2 text-xs sm:text-sm">
+                    <i class="fa-solid fa-arrow-left"></i> Previous
+                </button>
+                <button onclick="app.nextFlashcard()" id="btn-next-card" class="bg-indigo-600 hover:bg-indigo-700 text-white px-4 py-3 rounded-2xl font-bold flex-1 transition-all flex items-center justify-center gap-2 shadow-lg shadow-indigo-100 text-xs sm:text-sm">
+                    Next <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+
+            <!-- Quiz Unlock Call to Action -->
+            <div class="bg-emerald-50 border border-emerald-100 rounded-2xl p-4 text-center">
+                <p class="text-xs sm:text-sm text-emerald-800 font-semibold mb-2">Feeling confident with these phrasal verbs?</p>
+                <button onclick="app.startQuizFromFlashcards()" class="bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-2.5 px-6 rounded-xl text-xs sm:text-sm shadow-md transition-all">
+                    <i class="fa-solid fa-circle-play mr-1"></i>Start Learning Arena (Quiz)
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= PLAYFUL QUIZ VIEW ================= -->
+        <section id="view-quiz" class="view-section hidden max-w-2xl mx-auto space-y-4 sm:space-y-6">
+            
+            <!-- Quiz Progress bar header -->
+            <div class="bg-white p-3 sm:p-4 rounded-2xl border border-slate-100 shadow-sm space-y-3">
+                <div class="flex justify-between items-center">
+                    <button onclick="app.showExitQuizModal()" class="text-slate-400 hover:text-rose-500 font-bold text-xs sm:text-sm flex items-center gap-1">
+                        <i class="fa-solid fa-xmark text-base"></i> Exit Quest
+                    </button>
+                    <span id="quiz-world-label" class="text-[10px] font-extrabold uppercase tracking-widest text-emerald-600">World 1 Quest</span>
+                    <span class="text-[10px] font-bold text-slate-400">Progress: <span id="quiz-progress-text">1/10</span></span>
+                </div>
+                <!-- Dynamic progress bar -->
+                <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
+                    <div id="quiz-progress-bar" class="bg-gradient-to-r from-emerald-400 to-teal-500 h-full w-1/10 transition-all duration-300"></div>
+                </div>
+            </div>
+
+            <!-- Core Question Card Layout -->
+            <div class="bg-white rounded-3xl p-5 sm:p-8 border-2 border-slate-100 shadow-md space-y-5 sm:space-y-6 relative">
+                
+                <!-- Hint Engine Header Banner -->
+                <div class="flex justify-between items-center">
+                    <div class="flex items-center space-x-1.5 bg-sky-50 text-sky-600 px-3 py-1 rounded-full border border-sky-100">
+                        <i class="fa-regular fa-lightbulb"></i>
+                        <span id="quiz-hints-left" class="text-[10px] sm:text-xs font-bold">Hints Used: 0 / 3</span>
+                    </div>
+                    <button id="btn-quiz-hint" onclick="app.requestHint()" class="bg-amber-50 text-amber-600 hover:bg-amber-100 border border-amber-200 text-[10px] sm:text-xs font-extrabold px-2.5 py-1.5 rounded-xl transition-all flex items-center gap-1">
+                        <i class="fa-solid fa-wand-magic-sparkles text-amber-500 animate-bounce"></i> Ask Help Owl
+                    </button>
+                </div>
+
+                <!-- Progressive Hint Display Container -->
+                <div id="hint-display-container" class="hidden bg-amber-50 border border-amber-200 rounded-2xl p-3 sm:p-4 text-xs text-amber-800 space-y-1 animate-pulse">
+                    <p class="font-bold flex items-center gap-1 text-[11px] sm:text-xs">
+                        <i class="fa-solid fa-comment-dots text-amber-500"></i> Helper Owl says:
+                    </p>
+                    <p id="hint-text-display" class="text-[11px] sm:text-xs leading-relaxed"></p>
+                </div>
+
+                <!-- Dynamic Question Content Holder -->
+                <div class="space-y-4">
+                    <!-- Audio-based listening helper (Visible dynamically on listening questions) -->
+                    <div id="listening-audio-holder" class="hidden flex justify-center py-1 sm:py-2">
+                        <button onclick="app.playQuizQuestionVoice()" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-700 font-extrabold px-5 py-3 sm:py-4 rounded-2xl border-2 border-emerald-200 transition-all flex items-center gap-2 animate-bounce shadow-md text-xs sm:text-sm">
+                            <i class="fa-solid fa-volume-high text-xl"></i> Click to Listen Again
+                        </button>
+                    </div>
+
+                    <!-- Question Prompter -->
+                    <div class="text-center space-y-2">
+                        <span id="question-type-badge" class="text-[10px] bg-slate-100 text-slate-500 font-bold uppercase tracking-wider px-2.5 py-1 rounded-full">Multiple Choice</span>
+                        <h3 id="question-text" class="heading-font text-base sm:text-xl font-bold text-slate-800 leading-relaxed">
+                            Loading Question Prompt...
+                        </h3>
+                    </div>
+
+                    <!-- Options Grid (Multiple Choice / Interactive Cards) -->
+                    <div id="quiz-answers-container" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-2">
+                        <!-- Dynamic options or matchup cards loaded by javascript -->
+                    </div>
+                    
+                    <!-- Matching Game state feedback -->
+                    <div id="matching-feedback" class="hidden text-center text-xs text-indigo-500 font-bold animate-pulse">
+                        💡 Select a phrasal verb first, then select its definition!
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Bottom Slider: Instant Educational Feedback panel -->
+            <div id="quiz-feedback-banner" class="hidden rounded-2xl p-4 sm:p-5 space-y-3 sm:space-y-4 animate-slide-up">
+                <div class="flex items-center space-x-3" id="feedback-status-header">
+                    <!-- Icon inject dynamically -->
+                    <div id="feedback-icon" class="text-white p-2.5 rounded-full flex items-center justify-center">
+                        <i class="fa-solid fa-circle-check text-xl"></i>
+                    </div>
+                    <div>
+                        <h4 id="feedback-title" class="heading-font text-base sm:text-lg font-bold">Feedback Title</h4>
+                        <p id="feedback-xp-reward" class="text-[10px] sm:text-xs font-bold text-emerald-600">+15 XP Earned</p>
+                    </div>
+                </div>
+
+                <div class="bg-white/80 border rounded-xl p-3 text-xs sm:text-sm">
+                    <p id="feedback-explanation" class="text-slate-600 italic leading-relaxed">This is an educational description outlining why this answer was correct or incorrect with definitions.</p>
+                </div>
+
+                <div class="flex justify-end pt-1">
+                    <button id="btn-feedback-action" onclick="app.advanceQuiz()" class="btn-3d-green bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold px-6 sm:px-8 py-3 rounded-xl shadow-lg transition-all w-full sm:w-auto text-xs sm:text-sm">
+                        Continue <i class="fa-solid fa-circle-chevron-right ml-1"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= ANALYTICS DASHBOARD VIEW ================= -->
+        <section id="view-dashboard" class="view-section hidden space-y-6 sm:space-y-8 animate-fade-in">
+            <!-- Back to Map Button header -->
+            <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-3">
+                <button onclick="app.navigateTo('map')" class="text-slate-500 hover:text-indigo-600 font-bold flex items-center text-xs sm:text-sm gap-1 self-start">
+                    <i class="fa-solid fa-arrow-left"></i> Return to Adventure Map
+                </button>
+                <h2 class="heading-font text-xl font-bold text-indigo-600">Your Phrasal Academy Profile</h2>
+            </div>
+
+            <!-- Analytical Grid Numbers -->
+            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-100 shadow-sm flex flex-col justify-between">
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Quest Level</span>
+                    <div class="my-2 sm:my-3 flex items-baseline space-x-1.5">
+                        <span id="dash-stat-level" class="heading-font text-3xl sm:text-4xl font-extrabold text-indigo-600">1</span>
+                    </div>
+                    <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                        <div id="dash-level-bar" class="bg-indigo-500 h-full w-0 transition-all duration-300"></div>
+                    </div>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-100 shadow-sm flex flex-col justify-between">
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Total Experience</span>
+                    <div class="my-2 sm:my-3 flex items-baseline space-x-1.5">
+                        <span id="dash-stat-xp" class="heading-font text-3xl sm:text-4xl font-extrabold text-emerald-500">0</span>
+                        <span class="text-xs font-bold text-slate-400">XP</span>
+                    </div>
+                    <span class="text-[10px] text-slate-400">Reach higher ranking levels!</span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-100 shadow-sm flex flex-col justify-between">
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Daily Streak</span>
+                    <div class="my-2 sm:my-3 flex items-baseline space-x-1.5">
+                        <span id="dash-stat-streak" class="heading-font text-3xl sm:text-4xl font-extrabold text-orange-500">0</span>
+                        <span class="text-xs font-bold text-slate-400">Days</span>
+                    </div>
+                    <span class="text-[10px] text-slate-400">Keep practicing daily!</span>
+                </div>
+
+                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-100 shadow-sm flex flex-col justify-between">
+                    <span class="text-[10px] text-slate-400 font-bold uppercase tracking-wider block">Study Accuracy</span>
+                    <div class="my-2 sm:my-3 flex items-baseline space-x-1.5">
+                        <span id="dash-stat-accuracy" class="heading-font text-3xl sm:text-4xl font-extrabold text-teal-500">100%</span>
+                    </div>
+                    <span class="text-[10px] text-slate-400 font-semibold text-teal-600">Based on quiz score answers</span>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Achievement Badges Card -->
+                <div class="lg:col-span-2 bg-white rounded-3xl p-5 sm:p-6 border border-slate-100 shadow-sm space-y-4">
+                    <h3 class="heading-font text-lg sm:text-xl font-bold text-slate-800 flex items-center">
+                        <i class="fa-solid fa-medal mr-2 text-amber-500"></i> Quest Achievements
+                    </h3>
+                    <div class="grid grid-cols-2 sm:grid-cols-3 gap-3" id="badges-container">
+                        <!-- Badges loaded dynamically -->
+                    </div>
+                </div>
+
+                <!-- Vocabulary Mastery Tracking -->
+                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-100 shadow-sm space-y-4">
+                    <h3 class="heading-font text-lg sm:text-xl font-bold text-slate-800 flex items-center">
+                        <i class="fa-solid fa-graduation-cap text-indigo-500 mr-2"></i> Quest Progress
+                    </h3>
+                    <div class="space-y-3">
+                        <div class="flex justify-between text-xs sm:text-sm">
+                            <span class="text-slate-500">Worlds Unlocked</span>
+                            <span class="font-bold text-slate-800"><span id="dash-completed-worlds">0</span> / 6</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                            <div id="dash-worlds-progress-bar" class="bg-sky-500 h-full w-0"></div>
+                        </div>
+
+                        <div class="flex justify-between text-xs sm:text-sm pt-2">
+                            <span class="text-slate-500">Phrasals Practiced</span>
+                            <span class="font-bold text-slate-800"><span id="dash-mastered-count">0</span> / 90</span>
+                        </div>
+                        <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                            <div id="dash-mastered-progress-bar" class="bg-emerald-500 h-full w-0"></div>
+                        </div>
+                    </div>
+
+                    <div class="pt-4 border-t border-slate-100">
+                        <button onclick="app.showResetProgressModal()" class="text-rose-500 hover:text-rose-700 font-bold text-xs flex items-center gap-1.5 transition-all">
+                            <i class="fa-solid fa-trash-can"></i> Reset Academy Journey
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= NEEDS MORE PRACTICE SCREEN ================= -->
+        <section id="view-review" class="view-section hidden max-w-2xl mx-auto space-y-4 sm:space-y-6">
+            <div class="flex justify-between items-center bg-white p-3 sm:p-4 rounded-2xl border border-slate-100 shadow-sm">
+                <button onclick="app.navigateTo('map')" class="text-slate-500 hover:text-indigo-600 font-bold flex items-center text-xs sm:text-sm gap-1">
+                    <i class="fa-solid fa-arrow-left"></i> Home Map
+                </button>
+                <h2 class="heading-font text-sm sm:text-base font-bold text-rose-600">Needs More Practice (<span id="review-counter">0</span>)</h2>
+            </div>
+
+            <div class="bg-rose-50 border border-rose-100 rounded-3xl p-5 sm:p-8 text-center space-y-3" id="review-empty-state">
+                <div class="bg-rose-100 text-rose-600 w-12 h-12 sm:w-16 sm:h-16 rounded-full flex items-center justify-center mx-auto shadow">
+                    <i class="fa-solid fa-circle-check text-xl sm:text-2xl"></i>
+                </div>
+                <h3 class="heading-font text-lg sm:text-xl font-bold text-rose-800">Your practice deck is clean!</h3>
+                <p class="text-rose-600/80 text-xs sm:text-sm max-w-md mx-auto">When you make a mistake in a Quest, that verb will show up here to help you practice and improve.</p>
+                <button onclick="app.navigateTo('map')" class="bg-rose-500 hover:bg-rose-600 text-white font-bold py-2.5 px-5 rounded-xl text-xs sm:text-sm transition-all shadow-md">
+                    Play Dynamic Quests
+                </button>
+            </div>
+
+            <!-- List of Verbs Requiring Practice -->
+            <div id="review-list-container" class="space-y-3 sm:space-y-4 hidden">
+                <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider">Focus Practice Cards:</p>
+                <div id="review-cards-grid" class="grid grid-cols-1 gap-3 sm:gap-4">
+                    <!-- Dynamic Practice Cards filled dynamically by JS -->
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- MODAL OVERLAY: EXIT GAME DISRUPTOR WARNING -->
+    <div id="modal-exit" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 max-w-md w-full mx-4 border-2 border-slate-100 shadow-xl space-y-4">
+            <h3 class="heading-font text-lg sm:text-xl font-bold text-slate-800">Wait, don't leave yet!</h3>
+            <p class="text-slate-500 text-xs sm:text-sm leading-relaxed">Leaving now will save your study progress, but you'll lose current session points for this quest. Are you sure you want to go back to the map?</p>
+            <div class="flex gap-3">
+                <button onclick="app.hideExitQuizModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex-1 transition-all">
+                    Keep Playing
+                </button>
+                <button onclick="app.exitQuizConfirmed()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex-1 transition-all shadow-md">
+                    Exit Quest
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL OVERLAY: CUSTOM PROGRESS RESET CONFIRMATION -->
+    <div id="modal-reset" class="fixed inset-0 bg-slate-900/40 backdrop-blur-sm z-50 flex items-center justify-center hidden">
+        <div class="bg-white rounded-3xl p-5 sm:p-6 max-w-md w-full mx-4 border-2 border-slate-100 shadow-xl space-y-4">
+            <div class="text-center text-rose-500">
+                <i class="fa-solid fa-circle-exclamation text-4xl"></i>
+            </div>
+            <h3 class="heading-font text-lg sm:text-xl font-bold text-slate-800 text-center">Are you absolutely sure?</h3>
+            <p class="text-slate-500 text-xs sm:text-sm leading-relaxed text-center">This will reset your entire Quest Profile. You will lose your total XP, levels, daily streak, and all achievements.</p>
+            <div class="flex gap-3">
+                <button onclick="app.hideResetProgressModal()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex-1 transition-all">
+                    Cancel
+                </button>
+                <button onclick="app.confirmResetGameProgress()" class="bg-rose-500 hover:bg-rose-600 text-white font-bold px-4 py-2.5 rounded-xl text-xs sm:text-sm flex-1 transition-all shadow-md">
+                    Reset Progress
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-white border-t border-slate-100 mt-8 sm:mt-12 py-6 text-center text-[10px] sm:text-xs text-slate-400">
+        <div class="max-w-6xl mx-auto px-4 space-y-1">
+            <p>&copy; 2026 Phrasal Quest - Interactive English Mastering Studio.</p>
+            <p>Designed for CEFR B1 Teen Learners. Supports responsive touchscreen and PC display engines.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT LOGIC ENGINE -->
+    <script>
+        /**
+         * Sound synthesizer engine based on native browser Web Audio API.
+         * Generates physical sine/triangle frequency sounds safely.
+         */
+        class SoundFXEngine {
+            constructor() {
+                this.ctx = null;
+            }
+
+            init() {
+                if (!this.ctx) {
+                    this.ctx = new (window.AudioContext || window.webkitAudioContext)();
+                }
+            }
+
+            playCorrect() {
+                try {
+                    this.init();
+                    const now = this.ctx.currentTime;
+                    
+                    const osc1 = this.ctx.createOscillator();
+                    const osc2 = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    
+                    osc1.type = 'triangle';
+                    osc1.frequency.setValueAtTime(523.25, now); // C5
+                    osc1.frequency.setValueAtTime(659.25, now + 0.1); // E5
+                    
+                    osc2.type = 'sine';
+                    osc2.frequency.setValueAtTime(1046.50, now + 0.1); // C6
+                    
+                    gain.gain.setValueAtTime(0.15, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.4);
+                    
+                    osc1.connect(gain);
+                    osc2.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    
+                    osc1.start(now);
+                    osc2.start(now + 0.1);
+                    osc1.stop(now + 0.45);
+                    osc2.stop(now + 0.45);
+                } catch (e) {
+                    console.log("Web Audio not allowed until user interaction.");
+                }
+            }
+
+            playIncorrect() {
+                try {
+                    this.init();
+                    const now = this.ctx.currentTime;
+                    
+                    const osc = this.ctx.createOscillator();
+                    const gain = this.ctx.createGain();
+                    
+                    osc.type = 'sawtooth';
+                    osc.frequency.setValueAtTime(220.00, now); // A3
+                    osc.frequency.linearRampToValueAtTime(146.83, now + 0.35); // D3
+                    
+                    gain.gain.setValueAtTime(0.1, now);
+                    gain.gain.exponentialRampToValueAtTime(0.01, now + 0.35);
+                    
+                    osc.connect(gain);
+                    gain.connect(this.ctx.destination);
+                    
+                    osc.start(now);
+                    osc.stop(now + 0.4);
+                } catch (e) {
+                    console.log("Web Audio blocked.");
+                }
+            }
+
+            playLevelUp() {
+                try {
+                    this.init();
+                    const now = this.ctx.currentTime;
+                    const notes = [261.63, 329.63, 392.00, 523.25, 659.25, 1046.50]; // Arpeggio C Major
+                    
+                    notes.forEach((freq, idx) => {
+                        const osc = this.ctx.createOscillator();
+                        const gain = this.ctx.createGain();
+                        
+                        osc.type = 'triangle';
+                        osc.frequency.setValueAtTime(freq, now + (idx * 0.08));
+                        
+                        gain.gain.setValueAtTime(0.1, now + (idx * 0.08));
+                        gain.gain.exponentialRampToValueAtTime(0.01, now + (idx * 0.08) + 0.3);
+                        
+                        osc.connect(gain);
+                        gain.connect(this.ctx.destination);
+                        
+                        osc.start(now + (idx * 0.08));
+                        osc.stop(now + (idx * 0.08) + 0.35);
+                    });
+                } catch (e) {
+                    console.log("Web Audio error.");
+                }
+            }
+        }
+
+        const Sound = new SoundFXEngine();
+
+        const WORLDS_DATABASE = [
+            {
+                id: 1,
+                name: "Everyday Life",
+                colorClass: "from-teal-400 to-emerald-500",
+                icon: "fa-house-user",
+                difficulty: "B1 Beginner Core",
+                description: "Master baseline everyday routine phrasals.",
+                verbs: [
+                    { phrasal: "Wake up", meaning: "To stop sleeping.", definition: "Stop sleeping and open your eyes.", example: "I wake up at 7 AM every weekday.", pronunciation: "/weɪk ʌp/", tip: "Usually happens before you get out of bed.", hints: ["Happens when your alarm rings.", "The opposite of falling asleep.", "You open your eyes after sleeping."] },
+                    { phrasal: "Get up", meaning: "To leave your bed.", definition: "To stand up or exit bed after waking up.", example: "After waking up, I get up to make coffee.", pronunciation: "/ɡɛt ʌp/", tip: "Physical movement from reclining to standing.", hints: ["Your feet physically touch the floor.", "To exit the bed.", "I wake up at 7 but ______ up at 7:30."] },
+                    { phrasal: "Turn on", meaning: "To start a device.", definition: "Activate or start a machine or light.", example: "Please turn on the living room light.", pronunciation: "/tɜːn ɒn/", tip: "Used with electronic appliances, TV, or laptop.", hints: ["To start the flow of electricity.", "Opposite of turn off.", "You do this to a TV to watch it."] },
+                    { phrasal: "Turn off", meaning: "To stop a device.", definition: "Deactivate an electronic machine or light.", example: "Remember to turn off your computer.", pronunciation: "/tɜːn ɒf/", tip: "Saves energy when leaving a room.", hints: ["Stops electricity.", "Opposite of turn on.", "Do this to your lamp before sleeping."] },
+                    { phrasal: "Sit down", meaning: "To lower your body onto a seat.", definition: "Take a seat.", example: "The teacher asked the class to sit down.", pronunciation: "/sɪt daʊn/", tip: "Opposite of stand up.", hints: ["Move onto a chair.", "Take a seat.", "When entering a class, you normally do this."] },
+                    { phrasal: "Stand up", meaning: "To rise to your feet.", definition: "Rise from a sitting position.", example: "Everyone had to stand up when the director entered.", pronunciation: "/stænd ʌp/", tip: "Opposite of sit down.", hints: ["Move from a chair to your feet.", "To rise.", "Get on your feet."] },
+                    { phrasal: "Put on", meaning: "To dress yourself.", definition: "Wear clothing, accessories, or makeup.", example: "She had to put on her winter coat.", pronunciation: "/pʊt ɒn/", tip: "Opposite of take off.", hints: ["To dress yourself.", "You do this to a jacket when it gets cold.", "Wearing clothes."] },
+                    { phrasal: "Take off", meaning: "To remove clothing.", definition: "Remove clothes, shoes, or glasses.", example: "Please take off your shoes at the door.", pronunciation: "/teɪk ɒf/", tip: "Can also mean a plane ascending.", hints: ["Opposite of put on.", "Removing shoes or coat.", "To undress an item of clothing."] },
+                    { phrasal: "Look for", meaning: "To search.", definition: "Try to locate or find someone or something.", example: "I need to look for my missing keys.", pronunciation: "/lʊk fɔː/", tip: "Do not confuse with look up.", hints: ["To search.", "When you lose your phone, you do this.", "Seeking something."] },
+                    { phrasal: "Clean up", meaning: "To make tidy.", definition: "Clean and organize a messy area.", example: "We must clean up the kitchen after dinner.", pronunciation: "/kliːn ʌp/", tip: "Essential for household chores.", hints: ["Making a room neat.", "Tidying your desk.", "Clearing away garbage or mess."] },
+                    { phrasal: "Go to bed", meaning: "To prepare for sleep.", definition: "Lie down in bed to sleep.", example: "I usually go to bed around 10 PM.", pronunciation: "/ɡəʊ tuː bɛd/", tip: "Refers to the process of starting your sleep cycle.", hints: ["Do this at night.", "Lie down to sleep.", "Prepare for a long rest."] },
+                    { phrasal: "Hang up", meaning: "To hang clothes or end a call.", definition: "Place clothing on a hook or end a telephone call.", example: "Please hang up your wet towel, and don't hang up the phone on me!", pronunciation: "/hæŋ ʌp/", tip: "A versatile double-meaning phrasal.", hints: ["Putting jackets on hooks.", "Ending a mobile call.", "Suspending something on a peg."] },
+                    { phrasal: "Wash up", meaning: "To wash hands/dishes.", definition: "Clean yourself or wash plates after eating.", example: "Go wash up before we eat lunch.", pronunciation: "/wɒʃ ʌp/", tip: "Mainly British for dishes, American for hands.", hints: ["Using soap and water.", "Cleaning dirty plates.", "Hygiene before dinner."] },
+                    { phrasal: "Warm up", meaning: "To prepare for exercise.", definition: "Prepare your body for physical activity.", example: "You must warm up before running a race.", pronunciation: "/wɔːm ʌp/", tip: "Avoids sports injuries.", hints: ["Doing light stretches.", "Getting your muscles ready.", "Preparing for sports."] },
+                    { phrasal: "Go out", meaning: "To leave home.", definition: "Go outside, especially to socialize.", example: "Do you want to go out tonight?", pronunciation: "/ɡəʊ aʊt/", tip: "Often implies meeting friends.", hints: ["Leaving the house.", "Having fun outside.", "Socializing with others outside."] }
+                ]
+            },
+            {
+                id: 2,
+                name: "School & Study",
+                colorClass: "from-blue-400 to-sky-500",
+                icon: "fa-school",
+                difficulty: "B1 Intermediate Academic",
+                description: "Crucial study actions for classroom success.",
+                verbs: [
+                    { phrasal: "Hand in", meaning: "To submit work.", definition: "Give completed schoolwork to a teacher.", example: "Don't forget to hand in your essay.", pronunciation: "/hænd ɪn/", tip: "Equivalent to submit.", hints: ["Deliver homework.", "Giving papers to a supervisor.", "Submission action."] },
+                    { phrasal: "Look up", meaning: "To search for info.", definition: "Search for info in a dictionary or Google.", example: "Look up the word in your dictionary.", pronunciation: "/lʊk ʌp/", tip: "Highly separable: look the word up.", hints: ["Finding word meanings.", "Using a search engine.", "Checking a reference book."] },
+                    { phrasal: "Catch up", meaning: "To reach standard levels.", definition: "Reach the same point as others who are ahead.", example: "I need to work hard to catch up.", pronunciation: "/kætʃ ʌp/", tip: "Followed by the preposition with.", hints: ["Reaching the level of others.", "Doing missed homework.", "Recovering lost ground."] },
+                    { phrasal: "Write down", meaning: "To note down.", definition: "Record information on paper or screen.", example: "Write down the homework assignment.", pronunciation: "/raɪt daʊn/", tip: "Similar to jot down.", hints: ["Take notes.", "Use a pen to record information.", "Make a written copy."] },
+                    { phrasal: "Fill in", meaning: "To complete blanks.", definition: "Write information in empty spaces on a form.", example: "Please fill in your name on the test sheet.", pronunciation: "/fɪl ɪn/", tip: "Common in worksheets and exams.", hints: ["Complete empty fields.", "Type details into boxes.", "Answer blank questions."] },
+                    { phrasal: "Go over", meaning: "To review.", definition: "Examine or study something carefully.", example: "Let's go over the answers together.", pronunciation: "/ɡəʊ ˈəʊvə/", tip: "Crucial for exam prep.", hints: ["Check your work.", "Review notes.", "Look through details again."] },
+                    { phrasal: "Copy out", meaning: "To duplicate text.", definition: "Write something exactly as it is written elsewhere.", example: "Copy out the homework questions from the board.", pronunciation: "/ˈkɒpi aʊt/", tip: "Translates to replicating text.", hints: ["Duplicate text onto paper.", "Write exactly what you see.", "Recreate written notes."] },
+                    { phrasal: "Drop out", meaning: "To quit school early.", definition: "Leave school or university before graduating.", example: "He decided to drop out of university to work.", pronunciation: "/drɒp aʊt/", tip: "Informal, can apply to competitions too.", hints: ["Stop attending school.", "Quit before completing.", "Abandon a course of study."] },
+                    { phrasal: "Pass out", meaning: "To distribute.", definition: "Give objects or papers to members of a group.", example: "The teacher will pass out the exams now.", pronunciation: "/pɑːs aʊt/", tip: "Can also mean to faint.", hints: ["Distribute items.", "Hand papers to the class.", "Give out sheets."] },
+                    { phrasal: "Fall behind", meaning: "To lag.", definition: "Fail to maintain the same pace as others.", example: "If you don't study daily, you will fall behind.", pronunciation: "/fɔːl bɪˈhaɪnd/", tip: "Opposite of catching up.", hints: ["Be slower than classmates.", "Lag behind.", "Fail to keep up with homework."] },
+                    { phrasal: "Mix up", meaning: "To confuse.", definition: "Confuse two things with each other.", example: "I always mix up 'affect' and 'effect'.", pronunciation: "/mɪks ʌp/", tip: "Signifies confusion.", hints: ["Get confused.", "Mistake one thing for another.", "Muddle ideas together."] },
+                    { phrasal: "Read out", meaning: "To read aloud.", definition: "Read something loud enough for people to hear.", example: "Please read out your poem to the class.", pronunciation: "/riːd aʊt/", tip: "Requires oral speaking.", hints: ["Read aloud.", "Speak written words.", "Let the class hear your text."] },
+                    { phrasal: "Think over", meaning: "To consider.", definition: "Consider a decision carefully.", example: "Think over our offer before answering.", pronunciation: "/θɪŋk ˈəʊvə/", tip: "Implies taking time to decide.", hints: ["Ponder deeply.", "Take time to evaluate.", "Consider options."] },
+                    { phrasal: "Point out", meaning: "To highlight.", definition: "Draw attention to a specific fact.", example: "She pointed out several mistakes on my report.", pronunciation: "/pɔɪnt aʊt/", tip: "Indicating details.", hints: ["Draw attention to.", "Show or mention a fact.", "Indicate an error."] },
+                    { phrasal: "Sum up", meaning: "To summarize.", definition: "Give a brief summary of the main points.", example: "To sum up, we need to study harder.", pronunciation: "/sʌm ʌp/", tip: "Excellent for essays.", hints: ["Summarize.", "Conclude a presentation.", "Briefly repeat main points."] }
+                ]
+            },
+            {
+                id: 3,
+                name: "Social Life & Friends",
+                colorClass: "from-purple-400 to-indigo-500",
+                icon: "fa-users-line",
+                difficulty: "B1 Social & Friends",
+                description: "Describe friendships, meetups, and relationships.",
+                verbs: [
+                    { phrasal: "Hang out", meaning: "To spend free time relaxing.", definition: "Spend leisure time with friends casually.", example: "We hang out at the park on weekends.", pronunciation: "/hæŋ aʊt/", tip: "Very informal teen speech.", hints: ["Spend idle time.", "Relax with friends.", "Chilling in public."] },
+                    { phrasal: "Run into", meaning: "To meet by chance.", definition: "Meet someone unexpectedly without planning.", example: "I ran into Sarah at the supermarket.", pronunciation: "/rʌn ˈɪntuː/", tip: "Does not mean a car collision.", hints: ["Accidental social meeting.", "Bump into someone.", "Meet unexpectedly."] },
+                    { phrasal: "Show up", meaning: "To arrive.", definition: "Arrive at a scheduled meeting, often late.", example: "He showed up an hour late for our meeting.", pronunciation: "/ʃəʊ ʌp/", tip: "Synonym of turn up.", hints: ["Arrive.", "Appear at an event.", "Make an appearance."] },
+                    { phrasal: "Break up", meaning: "To end a relationship.", definition: "End a romantic relationship.", example: "They broke up after dating for months.", pronunciation: "/breɪk ʌp/", tip: "Common relationship idiom.", hints: ["End a relationship.", "Couple separating.", "To stop dating."] },
+                    { phrasal: "Get along", meaning: "To be friendly.", definition: "Have a good relationship with someone.", example: "I get along very well with my brother.", pronunciation: "/ɡɛt əˈlɒŋ/", tip: "Implies mutual harmony.", hints: ["Be friendly with someone.", "Have a good relationship.", "Live in harmony."] },
+                    { phrasal: "Call back", meaning: "To return a call.", definition: "Return a phone call to someone.", example: "I will call you back in five minutes.", pronunciation: "/kɔːl bæk/", tip: "Common in telephone English.", hints: ["Return a call.", "Phone someone again.", "Redial to answer."] },
+                    { phrasal: "Look forward to", meaning: "To anticipate with pleasure.", definition: "Feel excited about a future event.", example: "I look forward to the summer holiday.", pronunciation: "/lʊk ˈfɔːwəd tuː/", tip: "Followed by a noun or -ing verb.", hints: ["Anticipate happily.", "Exited about the future.", "Waiting with joy."] },
+                    { phrasal: "Ask out", meaning: "To invite on a date.", definition: "Invite someone on a date romantic.", example: "He finally got the courage to ask her out.", pronunciation: "/ɑːsk aʊt/", tip: "Romantic context.", hints: ["Invite on a date.", "Ask someone to the cinema.", "Suggest dating."] },
+                    { phrasal: "Make up", meaning: "To reconcile.", definition: "Become friends again after an argument.", example: "They argued but quickly made up.", pronunciation: "/meɪk ʌp/", tip: "Also means cosmetics or inventing a story.", hints: ["Reconcile.", "Become friends again.", "Resolve a fight."] },
+                    { phrasal: "Cheer up", meaning: "To feel happier.", definition: "Make someone feel happier or less sad.", example: "I bought her flowers to cheer her up.", pronunciation: "/tʃɪə(r) ʌp/", tip: "Used to comfort friends.", hints: ["Make happier.", "Stop feeling sad.", "Smile after crying."] },
+                    { phrasal: "Let down", meaning: "To disappoint.", definition: "Disappoint someone by breaking a promise.", example: "Please don't let me down this time.", pronunciation: "/lɛt daʊn/", tip: "Equivalent to disappoint.", hints: ["Disappoint.", "Fail to support someone.", "Break a promise."] },
+                    { phrasal: "Meet up", meaning: "To meet intentionally.", definition: "Meet someone by arrangement to do something.", example: "Let's meet up at the cinema tonight.", pronunciation: "/miːt ʌp/", tip: "Intentional meeting (unlike run into).", hints: ["Arrange to meet.", "Gather together.", "Intended social plan."] },
+                    { phrasal: "Drop in", meaning: "To visit unexpectedly.", definition: "Pay a brief, informal visit.", example: "Feel free to drop in whenever you are nearby.", pronunciation: "/drɒp ɪn/", tip: "Very casual visiting.", hints: ["Visit without warning.", "Informal pop-by.", "Brief friendly visit."] },
+                    { phrasal: "Join in", meaning: "To participate.", definition: "Participate in an ongoing activity.", example: "We are playing basketball, please join in!", pronunciation: "/dʒɔɪn ɪn/", tip: "Promotes social inclusion.", hints: ["Participate.", "Take part in a game.", "Get involved."] },
+                    { phrasal: "Get over", meaning: "To recover.", definition: "Recover from an illness or a sad event.", example: "It took him weeks to get over his cold.", pronunciation: "/ɡɛt ˈəʊvə/", tip: "Often used with breakups or illnesses.", hints: ["Recover from.", "Feel better after sadness.", "Overcome an illness."] }
+                ]
+            },
+            {
+                id: 4,
+                name: "Travel & Adventures",
+                colorClass: "from-amber-400 to-orange-500",
+                icon: "fa-plane-departure",
+                difficulty: "B1 Global Travel",
+                description: "Describe travel routes, journeys, and transport.",
+                verbs: [
+                    { phrasal: "Check in", meaning: "To register arrival.", definition: "Register at a hotel desk or airport desk.", example: "We checked in at the hotel lobby.", pronunciation: "/tʃɛk ɪn/", tip: "Get room keys or boarding passes.", hints: ["Register arrival.", "Hotel desk reception.", "Airport check."] },
+                    { phrasal: "Set off", meaning: "To start a journey.", definition: "Begin a long trip or travel route.", example: "We set off early to avoid morning traffic.", pronunciation: "/sɛt ɒf/", tip: "Common for road trips.", hints: ["Begin a journey.", "Leave home on a trip.", "Depart early."] },
+                    { phrasal: "Pick up", meaning: "To collect in a vehicle.", definition: "Collect someone from a place in a car.", example: "Can you pick me up from school today?", pronunciation: "/pɪk ʌp/", tip: "Involves collecting.", hints: ["Collect in a car.", "Drive to get someone.", "Fetch an item or friend."] },
+                    { phrasal: "Get on", meaning: "To enter public transit.", definition: "Enter a bus, train, train carriage, or plane.", example: "Hurry up and get on the bus.", pronunciation: "/ɡɛt ɒn/", tip: "Use with large transits.", hints: ["Enter a bus.", "Board a train.", "Step onto a plane."] },
+                    { phrasal: "Get off", meaning: "To exit public transit.", definition: "Leave a bus, train, airplane, or bicycle.", example: "I need to get off at the next stop.", pronunciation: "/ɡɛt ɒf/", tip: "Opposite of get on.", hints: ["Exit a bus.", "Leave public transport.", "Get down from a train."] },
+                    { phrasal: "Take off", meaning: "To ascend.", definition: "Leave the ground and fly (plane).", example: "The plane takes off at 6 PM.", pronunciation: "/teɪk ɒf/", tip: "Also means removing clothes.", hints: ["Fly into the sky.", "Plane ascending.", "Leave the runway."] },
+                    { phrasal: "Speed up", meaning: "To go faster.", definition: "Increase velocity or move faster.", example: "The driver sped up to pass the truck.", pronunciation: "/spiːd ʌp/", tip: "Increase speed.", hints: ["Go faster.", "Opposite of slow down.", "Accelerate velocity."] },
+                    { phrasal: "Slow down", meaning: "To go slower.", definition: "Decrease velocity or reduce speed.", example: "Slow down! You are driving too fast.", pronunciation: "/sləʊ daʊn/", tip: "Opposite of speed up.", hints: ["Go slower.", "Reduce speed.", "Brake safely."] },
+                    { phrasal: "Hold on", meaning: "To wait briefly.", definition: "Wait for a short time.", example: "Hold on a minute, I forgot my keys.", pronunciation: "/həʊld ɒn/", tip: "Also means grab tightly.", hints: ["Wait shortly.", "Stop for a moment.", "Stand by."] },
+                    { phrasal: "Look around", meaning: "To explore.", definition: "Explore a place by walking and looking.", example: "We want to look around the museum.", pronunciation: "/lʊk əˈraʊnd/", tip: "Sightseeing action.", hints: ["Explore a room.", "Look at your surroundings.", "Inspect a scenic town."] },
+                    { phrasal: "Come back", meaning: "To return.", definition: "Return to a place where you were before.", example: "When will you come back from Spain?", pronunciation: "/kʌm bæk/", tip: "Synonym of return.", hints: ["Return to a place.", "Depart and then return.", "Arrive back home."] },
+                    { phrasal: "Check out", meaning: "To pay and leave hotel.", definition: "Pay the bill and leave a hotel room.", example: "We must check out before noon.", pronunciation: "/tʃɛk aʊt/", tip: "Opposite of check in.", hints: ["Leave a hotel formally.", "Pay the accommodation bill.", "Hand back room keys."] },
+                    { phrasal: "Get away", meaning: "To go on holiday.", definition: "Go on a vacation to escape daily life.", example: "I want to get away for the weekend.", pronunciation: "/ɡɛt əˈweɪ/", tip: "Implies brief vacation.", hints: ["Go on vacation.", "Escape to relax.", "Take a short holiday trip."] },
+                    { phrasal: "Hurry up", meaning: "To do faster.", definition: "Do something more quickly because of rush.", example: "Hurry up, we will miss our train!", pronunciation: "/ˈhʌri ʌp/", tip: "Urgency indicator.", hints: ["Move quickly.", "Rushing because of time.", "Accelerate action."] },
+                    { phrasal: "Call off", meaning: "To cancel.", definition: "Cancel a planned event or trip.", example: "They had to call off the picnic due to rain.", pronunciation: "/kɔːl ɒf/", tip: "Equivalent to cancel.", hints: ["Cancel a plan.", "Stop a schedule.", "Abandon an event."] }
+                ]
+            },
+            {
+                id: 5,
+                name: "Work & Tasks",
+                colorClass: "from-rose-400 to-pink-500",
+                icon: "fa-briefcase",
+                difficulty: "B1 Business Core",
+                description: "Describe project deadlines, duties, and workplace actions.",
+                verbs: [
+                    { phrasal: "Carry out", meaning: "To perform a task.", definition: "Perform or conduct an experiment or instruction.", example: "We must carry out the project plan.", pronunciation: "/ˈkæri aʊt/", tip: "Highly professional word.", hints: ["Conduct research.", "Perform a duty.", "Execute instructions."] },
+                    { phrasal: "Put off", meaning: "To postpone.", definition: "Delay or postpone a task until a later date.", example: "Never put off until tomorrow what you can do today.", pronunciation: "/pʊt ɒf/", tip: "Procrastination behavior.", hints: ["Delay action.", "Postpone an event.", "Reschedule for later."] },
+                    { phrasal: "Deal with", meaning: "To handle a problem.", definition: "Take action to solve a business problem.", example: "Our team deals with customer issues daily.", pronunciation: "/diːl wɪð/", tip: "Essential client-side verb.", hints: ["Solve a conflict.", "Manage complaints.", "Handle a problem."] },
+                    { phrasal: "Take over", meaning: "To assume control.", definition: "Take control of a project or business.", example: "The new manager will take over next week.", pronunciation: "/teɪk ˈəʊvə/", tip: "Implies assuming control.", hints: ["Assume responsibility.", "Gain control.", "Replace a leader."] },
+                    { phrasal: "Set up", meaning: "To establish or organize.", definition: "Establish, build, or organize a business.", example: "They set up a new company website.", pronunciation: "/sɛt ʌp/", tip: "Equivalent to create.", hints: ["Organize an office.", "Establish a company.", "Assemble or build."] },
+                    { phrasal: "Get through", meaning: "To finish difficult work.", definition: "Succeed in finishing a lot of hard work.", example: "We got through all the files today.", pronunciation: "/ɡɛt θruː/", tip: "Implies completing tough tasks.", hints: ["Succeed in finishing.", "Survive a tough shift.", "Complete tedious work."] },
+                    { phrasal: "Work out", meaning: "To solve or exercise.", definition: "Solve a puzzle or calculate a business result.", example: "We need to work out the project budget.", pronunciation: "/wɜːk aʊt/", tip: "Also means physical gym exercise.", hints: ["Calculate a sum.", "Solve a problem.", "Find a technical solution."] },
+                    { phrasal: "Keep up", meaning: "To maintain speed.", definition: "Maintain standard high output rates.", example: "Keep up the good work team!", pronunciation: "/kiːp ʌp/", tip: "Often used as positive encouragement.", hints: ["Maintain performance.", "Don't fall behind.", "Continue at speed."] },
+                    { phrasal: "Call off", meaning: "To cancel a meeting.", definition: "Cancel a scheduled business meeting.", example: "The boss decided to call off the meeting.", pronunciation: "/kɔːl ɒf/", tip: "Cancel an agreement.", hints: ["Cancel.", "Stop a business meeting.", "Decide not to proceed."] },
+                    { phrasal: "Run out of", meaning: "To use all supply.", definition: "Use all of something so none is left.", example: "We ran out of printer paper.", pronunciation: "/rʌn aʊt ɒv/", tip: "Implies zero stock.", hints: ["Zero supply remaining.", "Use up entirely.", "Need to buy more."] },
+                    { phrasal: "Cut down on", meaning: "To reduce.", definition: "Reduce the amount or intake of something.", example: "We must cut down on paper waste.", pronunciation: "/kʌt daʊn ɒn/", tip: "Saves company expenses.", hints: ["Reduce usage.", "Consume less.", "Lower expenses."] },
+                    { phrasal: "Build up", meaning: "To increase.", definition: "Increase or strengthen over a period.", example: "They want to build up customer trust.", pronunciation: "/bɪld ʌp/", tip: "Refers to progressive increase.", hints: ["Strengthen slowly.", "Construct gradually.", "Increase levels."] },
+                    { phrasal: "Step down", meaning: "To resign.", definition: "Resign from an important job position.", example: "The CEO stepped down after ten years.", pronunciation: "/stɛp daʊn/", tip: "Leaving a leadership post.", hints: ["Resign from a job.", "Leave office.", "Quit a presidency."] },
+                    { phrasal: "Take on", meaning: "To accept work.", definition: "Accept new responsibilities or employ staff.", example: "Don't take on more work than you can do.", pronunciation: "/teɪk ɒn/", tip: "Can also mean to hire.", hints: ["Accept work.", "Hire employees.", "Agree to handle a task."] },
+                    { phrasal: "Look into", meaning: "To investigate.", definition: "Investigate a problem or research a issue.", example: "The manager will look into the complaint.", pronunciation: "/lʊk ˈɪntuː/", tip: "Equivalent to inspect.", hints: ["Investigate.", "Research a complaint.", "Examine facts carefully."] }
+                ]
+            },
+            {
+                id: 6,
+                name: "Phrasal Master Challenge",
+                colorClass: "from-violet-500 via-purple-600 to-fuchsia-600",
+                icon: "fa-crown",
+                difficulty: "B1+ Upper Mastery",
+                description: "Test advanced academic phrasals to secure Master rank.",
+                verbs: [
+                    { phrasal: "Figure out", meaning: "To solve a logic puzzle.", definition: "Understand or solve a complicated query.", example: "I finally figured out the code bug.", pronunciation: "/ˈfɪɡə aʊt/", tip: "Uses analytical intelligence.", hints: ["Solve using brainpower.", "Find answer to riddle.", "Understand how it works."] },
+                    { phrasal: "Bring up", meaning: "To raise kids/mention topics.", definition: "Mention a topic in conversation or raise children.", example: "Don't bring up the exam grades today.", pronunciation: "/brɪŋ ʌp/", tip: "Double-meaning verb.", hints: ["Introduce a conversational topic.", "Raise kids.", "Speak about a past event."] },
+                    { phrasal: "Come across", meaning: "To find accidentally.", definition: "Find an object or detail by pure chance.", example: "I came across an old photo book.", pronunciation: "/kʌm əˈkrɒs/", tip: "Used for objects (unlike run into).", hints: ["Find by chance.", "Stumble upon.", "Discover unexpectedly."] },
+                    { phrasal: "Put up with", meaning: "To tolerate.", definition: "Tolerate an annoying person or situation.", example: "I can't put up with this noise anymore.", pronunciation: "/pʊt ʌp wɪð/", tip: "Rare three-word phrasal.", hints: ["Tolerate.", "Endure a loud habit.", "Cope with frustration."] },
+                    { phrasal: "Look down on", meaning: "To feel superior.", definition: "Regard someone as inferior or less important.", example: "Never look down on others.", pronunciation: "/lʊk daʊn ɒn/", tip: "Opposite of look up to.", hints: ["Feel superior.", "Treat someone as inferior.", "Disrespect someone."] },
+                    { phrasal: "Look up to", meaning: "To admire.", definition: "Admire and respect someone highly.", example: "Many students look up to their teacher.", pronunciation: "/lʊk ʌp tuː/", tip: "Opposite of look down on.", hints: ["Admire highly.", "Respect a role model.", "Think someone is excellent."] },
+                    { phrasal: "Hold back", meaning: "To restrain.", definition: "Prevent progress or hide your true emotions.", example: "She had to hold back her tears.", pronunciation: "/həʊld bæk/", tip: "Refers to physical/emotional control.", hints: ["Restrain yourself.", "Keep emotions inside.", "Prevent progress."] },
+                    { phrasal: "Give up", meaning: "To quit trying.", definition: "Stop trying to do something difficult.", example: "Don't give up on your study dreams!", pronunciation: "/ɡɪv ʌp/", tip: "Common motivational verb.", hints: ["Quit trying.", "Surrender.", "Stop trying to solve."] },
+                    { phrasal: "Carry on", meaning: "To continue.", definition: "Continue doing something despite trouble.", example: "Carry on studying, you are doing great!", pronunciation: "/ˈkæri ɒn/", tip: "British inspirational verb.", hints: ["Continue.", "Keep going.", "Don't stop."] },
+                    { phrasal: "Turn out", meaning: "To end up.", definition: "Happen or develop in a particular way.", example: "The party turned out to be amazing.", pronunciation: "/tɜːn aʊt/", tip: "Refers to eventual result.", hints: ["End up being.", "Result in a way.", "Develop eventually."] },
+                    { phrasal: "Run out", meaning: "To expire.", definition: "Have no more of something left.", example: "My passport ran out last month.", pronunciation: "/rʌn aʊt/", tip: "Can refer to time or documents.", hints: ["Expire.", "Zero time remaining.", "Become invalid."] },
+                    { phrasal: "End up", meaning: "To finally arrive.", definition: "Finally reach a state or place unexpectedly.", example: "We end up getting lost in Tokyo.", pronunciation: "/ɛnd ʌp/", tip: "Unplanned final outcome.", hints: ["Finally arrive.", "Become eventual.", "Result in unexpectedly."] },
+                    { phrasal: "Drop off", meaning: "To deliver or fall asleep.", definition: "Deliver something/someone, or fall asleep.", example: "I can drop you off at the station.", pronunciation: "/drɒp ɒf/", tip: "Double meaning verb.", hints: ["Deliver someone by car.", "Fall into light sleep.", "Leave an item somewhere."] },
+                    { phrasal: "Make sense of", meaning: "To understand.", definition: "Understand something difficult or chaotic.", example: "I cannot make sense of these rules.", pronunciation: "/meɪk sɛns ɒv/", tip: "Multi-word phrase structure.", hints: ["Understand logic.", "Analyze clearly.", "Find meaning in chaos."] },
+                    { phrasal: "Keep on", meaning: "To keep repeating.", definition: "Continue repeating an action.", example: "They kept on talking during the film.", pronunciation: "/kiːp ɒn/", tip: "Always followed by -ing.", hints: ["Repeat continuously.", "Keep doing something.", "Do not stop speaking."] }
+                ]
+            }
+        ];
+
+        // SYSTEM CONTROLLERS AND STATE ENGINE
+        class AppState {
+            constructor() {
+                this.state = {
+                    xp: 0,
+                    level: 1,
+                    streak: 0,
+                    lastActiveDate: null,
+                    completedWorlds: [],
+                    masteredVerbs: [],
+                    incorrectVerbs: [] // Practice Deck storage
+                };
+                
+                this.activeWorld = null;
+                this.currentCardIndex = 0;
+                this.currentQuestionIndex = 0;
+                this.quizQuestions = [];
+                this.hintCount = 0;
+                this.correctAnswersCount = 0;
+                this.totalQuestionsAttempted = 0;
+
+                // Match game selection storage
+                this.matchSelectedVerb = null;
+                this.matchSelectedVerbElement = null;
+
+                this.loadFromStorage();
+            }
+
+            loadFromStorage() {
+                const data = localStorage.getItem("phrasal_quest_state_v2");
+                if (data) {
+                    try {
+                        this.state = JSON.parse(data);
+                        if (!this.state.completedWorlds) this.state.completedWorlds = [];
+                        if (!this.state.masteredVerbs) this.state.masteredVerbs = [];
+                        if (!this.state.incorrectVerbs) this.state.incorrectVerbs = [];
+                    } catch (e) {
+                        console.error("Local storage reset due to corrupted schema.");
+                    }
+                }
+                this.checkStreakValidity();
+            }
+
+            saveToStorage() {
+                localStorage.setItem("phrasal_quest_state_v2", JSON.stringify(this.state));
+                this.syncHeaderUI();
+            }
+
+            checkStreakValidity() {
+                const todayStr = new Date().toDateString();
+                if (this.state.lastActiveDate) {
+                    const lastDate = new Date(this.state.lastActiveDate);
+                    const diffTime = Math.abs(new Date(todayStr) - lastDate);
+                    const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+                    
+                    if (diffDays > 1) {
+                        this.state.streak = 0; // Streak broken
+                    }
+                } else {
+                    this.state.streak = 0;
+                }
+            }
+
+            incrementStreak() {
+                const todayStr = new Date().toDateString();
+                if (this.state.lastActiveDate !== todayStr) {
+                    this.state.streak += 1;
+                    this.state.lastActiveDate = todayStr;
+                    this.saveToStorage();
+                }
+            }
+
+            addXP(amount) {
+                this.state.xp += amount;
+                
+                // 150 XP per level
+                const newLevel = Math.floor(this.state.xp / 150) + 1;
+                if (newLevel > this.state.level) {
+                    this.state.level = newLevel;
+                    Sound.playLevelUp();
+                    this.showToast(`🎉 LEVEL UP! You reached Level ${newLevel}!`, "bg-gradient-to-r from-violet-500 to-indigo-600");
+                }
+                this.saveToStorage();
+            }
+
+            getRank() {
+                if (this.state.xp < 100) return "Beginner";
+                if (this.state.xp < 300) return "Explorer";
+                if (this.state.xp < 600) return "Learner";
+                if (this.state.xp < 1000) return "Advanced";
+                if (this.state.xp < 1500) return "Expert";
+                return "Phrasal Master";
+            }
+
+            syncHeaderUI() {
+                document.getElementById('global-streak').innerText = `${this.state.streak} Days`;
+                document.getElementById('global-xp').innerText = `${this.state.xp} XP`;
+                
+                const rankStr = this.getRank();
+                document.getElementById('global-rank').innerText = rankStr;
+                
+                const badgeCount = document.getElementById('review-count-badge');
+                if (badgeCount) badgeCount.innerText = this.state.incorrectVerbs.length;
+            }
+
+            showToast(message, colorClass = "bg-emerald-500") {
+                const toast = document.createElement("div");
+                toast.className = `fixed bottom-6 right-6 ${colorClass} text-white font-extrabold px-6 py-4 rounded-2xl shadow-xl transition-all duration-300 transform translate-y-20 opacity-0 z-50 flex items-center space-x-3 text-xs sm:text-sm`;
+                toast.innerHTML = `<i class="fa-solid fa-bell"></i> <span>${message}</span>`;
+                document.body.appendChild(toast);
+                
+                setTimeout(() => {
+                    toast.classList.remove('translate-y-20', 'opacity-0');
+                }, 50);
+
+                setTimeout(() => {
+                    toast.classList.add('translate-y-20', 'opacity-0');
+                    setTimeout(() => toast.remove(), 300);
+                }, 4000);
+            }
+        }
+
+        // MAIN APPLICATION CLASS WITH DYNAMIC QUESTION GENERATORS
+        class PhrasalQuestApp extends AppState {
+            constructor() {
+                super();
+                this.initApp();
+            }
+
+            initApp() {
+                this.syncHeaderUI();
+                this.renderWorldsMap();
+                this.navigateTo('map');
+            }
+
+            navigateTo(viewId) {
+                document.querySelectorAll('.view-section').forEach(section => {
+                    section.classList.add('hidden');
+                });
+                
+                const target = document.getElementById(`view-${viewId}`);
+                if (target) {
+                    target.classList.remove('hidden');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+
+                if (viewId === 'dashboard') {
+                    this.renderDashboard();
+                } else if (viewId === 'review') {
+                    this.renderReviewSection();
+                } else if (viewId === 'map') {
+                    this.renderWorldsMap();
+                }
+            }
+
+            renderWorldsMap() {
+                const container = document.getElementById('worlds-container');
+                container.innerHTML = '';
+
+                WORLDS_DATABASE.forEach(world => {
+                    const requiredXP = (world.id - 1) * 150;
+                    const isUnlocked = this.state.xp >= requiredXP;
+                    
+                    const card = document.createElement('div');
+                    card.className = `bg-white rounded-3xl p-5 sm:p-6 border-2 transition-all shadow-md relative overflow-hidden flex flex-col justify-between ${isUnlocked ? 'border-slate-100 hover:shadow-lg hover:-translate-y-1' : 'border-slate-200 opacity-75'}`;
+                    
+                    let actionButtons = '';
+                    if (isUnlocked) {
+                        actionButtons = `
+                            <div class="grid grid-cols-2 gap-2.5 mt-4 pt-4 border-t border-slate-50">
+                                <button onclick="app.startWorldStudy(${world.id})" class="bg-indigo-50 hover:bg-indigo-100 text-indigo-600 font-extrabold py-2.5 rounded-xl text-xs transition-all flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-book-open"></i> Study (15)
+                                </button>
+                                <button onclick="app.startWorldQuiz(${world.id})" class="btn-3d-green bg-emerald-500 hover:bg-emerald-600 text-white font-extrabold py-2.5 rounded-xl text-xs shadow transition-all flex items-center justify-center gap-1.5">
+                                    <i class="fa-solid fa-play"></i> Challenge
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        actionButtons = `
+                            <div class="bg-slate-50 border border-slate-200 text-slate-500 rounded-2xl p-3 text-xs text-center mt-4 flex items-center justify-center gap-2 font-medium">
+                                <i class="fa-solid fa-lock text-slate-400"></i> Locked. Reach ${requiredXP} XP to Unlock (Need ${requiredXP - this.state.xp} more)
+                            </div>
+                        `;
+                    }
+
+                    const isCompleted = this.state.completedWorlds.includes(world.id);
+                    const completedBadge = isCompleted ? 
+                        `<span class="bg-emerald-100 text-emerald-700 text-[10px] font-extrabold px-2.5 py-1 rounded-full flex items-center gap-1">
+                            <i class="fa-solid fa-circle-check"></i> Mastered
+                        </span>` : '';
+
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex justify-between items-start mb-3">
+                                <div class="bg-gradient-to-r ${world.colorClass} text-white p-3.5 rounded-2xl shadow">
+                                    <i class="fa-solid ${world.icon} text-xl"></i>
+                                </div>
+                                <div class="flex flex-col items-end gap-1">
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest">World ${world.id}</span>
+                                    ${completedBadge}
+                                </div>
+                            </div>
+                            <h3 class="heading-font text-base sm:text-lg font-bold text-slate-800">${world.name}</h3>
+                            <p class="text-xs text-slate-500 mt-1 leading-relaxed">${world.description}</p>
+                            <p class="text-[10px] text-slate-400 font-bold uppercase tracking-wider mt-3 bg-slate-50 py-1 px-2.5 rounded-md inline-block border border-slate-100">${world.difficulty}</p>
+                        </div>
+                        ${actionButtons}
+                    `;
+                    container.appendChild(card);
+                });
+            }
+
+            startWorldStudy(worldId) {
+                this.activeWorld = WORLDS_DATABASE.find(w => w.id === worldId);
+                this.currentCardIndex = 0;
+                this.renderActiveFlashcard();
+                this.navigateTo('flashcards');
+            }
+
+            renderActiveFlashcard() {
+                const verb = this.activeWorld.verbs[this.currentCardIndex];
+                
+                const cardElement = document.getElementById('active-flashcard');
+                cardElement.classList.remove('flipped');
+
+                document.getElementById('flashcards-world-title').innerText = this.activeWorld.name;
+                document.getElementById('flashcard-index').innerText = this.currentCardIndex + 1;
+                document.getElementById('flashcard-total').innerText = this.activeWorld.verbs.length;
+
+                document.getElementById('card-phrasal').innerText = verb.phrasal;
+                document.getElementById('card-pronunciation-guide').innerText = verb.pronunciation;
+
+                document.getElementById('card-back-phrasal').innerText = verb.phrasal;
+                document.getElementById('card-meaning').innerText = verb.meaning;
+                document.getElementById('card-example').innerText = `"${verb.example}"`;
+                document.getElementById('card-tip').innerText = verb.tip;
+
+                document.getElementById('btn-prev-card').disabled = this.currentCardIndex === 0;
+                document.getElementById('btn-prev-card').style.opacity = this.currentCardIndex === 0 ? '0.5' : '1';
+            }
+
+            flipActiveCard() {
+                const card = document.getElementById('active-flashcard');
+                card.classList.toggle('flipped');
+            }
+
+            nextFlashcard() {
+                if (this.currentCardIndex < this.activeWorld.verbs.length - 1) {
+                    this.currentCardIndex++;
+                    this.renderActiveFlashcard();
+                } else {
+                    this.currentCardIndex = 0;
+                    this.renderActiveFlashcard();
+                    this.showToast("Study set looped! Ready to take on the Challenge?", "bg-indigo-500");
+                }
+            }
+
+            prevFlashcard() {
+                if (this.currentCardIndex > 0) {
+                    this.currentCardIndex--;
+                    this.renderActiveFlashcard();
+                }
+            }
+
+            startQuizFromFlashcards() {
+                this.startWorldQuiz(this.activeWorld.id);
+            }
+
+            speakText(text) {
+                if ('speechSynthesis' in window) {
+                    window.speechSynthesis.cancel();
+                    const utterance = new SpeechSynthesisUtterance(text);
+                    utterance.lang = 'en-US';
+                    utterance.rate = 0.85; // Natural speed for ESL learning
+                    window.speechSynthesis.speak(utterance);
+                } else {
+                    this.showToast("Local voice reader is not supported in this browser.", "bg-rose-500");
+                }
+            }
+
+            // DYNAMIC AND ACCURATE QUIZ SYSTEM (No confusion with other questions)
+            startWorldQuiz(worldId) {
+                this.activeWorld = WORLDS_DATABASE.find(w => w.id === worldId);
+                this.currentQuestionIndex = 0;
+                this.correctAnswersCount = 0;
+                this.hintCount = 0;
+                
+                this.quizQuestions = this.generateQuestionsForWorld(this.activeWorld);
+                this.renderActiveQuizQuestion();
+                this.navigateTo('quiz');
+            }
+
+            generateQuestionsForWorld(world) {
+                const questions = [];
+                // Select 10 random verbs from the world to create a 10-question quiz session
+                const shuffledVerbs = this.shuffleArray(world.verbs).slice(0, 10);
+
+                shuffledVerbs.forEach((verb, index) => {
+                    // Alternate question types mathematically to keep the session highly dynamic
+                    const typeIndex = index % 5;
+                    
+                    if (typeIndex === 0) {
+                        // Type 1: Multiple Choice Definition
+                        questions.push({
+                            verbRef: verb,
+                            type: "multiple-choice",
+                            prompt: `Which phrasal verb means: "${verb.meaning}"?`,
+                            options: this.getShuffledQuizOptions(verb.phrasal, world),
+                            correct: verb.phrasal,
+                            context: `Select the phrasal verb that corresponds to the definition above.`
+                        });
+                    } else if (typeIndex === 1) {
+                        // Type 2: Fill in the Blank
+                        const hiddenPhrasal = verb.phrasal;
+                        const splitParts = hiddenPhrasal.split(' ');
+                        const sentenceWithBlank = verb.example.replace(new RegExp(hiddenPhrasal, 'gi'), "_______");
+
+                        questions.push({
+                            verbRef: verb,
+                            type: "blank",
+                            prompt: `Complete the sentence: "${sentenceWithBlank}"`,
+                            correct: hiddenPhrasal.toLowerCase(),
+                            context: `Type the correct full phrasal verb (e.g. "${hiddenPhrasal}").`
+                        });
+                    } else if (typeIndex === 2) {
+                        // Type 3: Contextual Situation
+                        questions.push({
+                            verbRef: verb,
+                            type: "context",
+                            prompt: `What phrasal verb would you use here: "${verb.definition}"?`,
+                            options: this.getShuffledQuizOptions(verb.phrasal, world),
+                            correct: verb.phrasal,
+                            context: `Focus on the exact everyday scenario.`
+                        });
+                    } else if (typeIndex === 3) {
+                        // Type 4: Listening Challenge
+                        questions.push({
+                            verbRef: verb,
+                            type: "listening",
+                            prompt: "Click the speaker to hear the word, then choose the correct option:",
+                            options: this.getShuffledQuizOptions(verb.phrasal, world),
+                            correct: verb.phrasal,
+                            context: `Identify the spelling based on the audio pronounciation.`
+                        });
+                    } else {
+                        // Type 5: Drag Match Game (Local sub-puzzle)
+                        questions.push({
+                            verbRef: verb,
+                            type: "matching",
+                            prompt: "Match the phrasal verbs on the left with their definitions on the right:",
+                            verbs: [verb.phrasal], // Simple mini matching for consistency
+                            meanings: [verb.meaning],
+                            correctMap: { [verb.phrasal]: verb.meaning },
+                            context: "Connect the matching items."
+                        });
+                    }
+                });
+
+                return questions;
+            }
+
+            getShuffledQuizOptions(correctValue, world) {
+                const list = new Set([correctValue]);
+                while (list.size < 4) {
+                    const randomVerb = world.verbs[Math.floor(Math.random() * world.verbs.length)].phrasal;
+                    list.add(randomVerb);
+                }
+                return this.shuffleArray([...list]);
+            }
+
+            shuffleArray(array) {
+                const copy = [...array];
+                for (let i = copy.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [copy[i], copy[j]] = [copy[j], copy[i]];
+                }
+                return copy;
+            }
+
+            renderActiveQuizQuestion() {
+                const q = this.quizQuestions[this.currentQuestionIndex];
+                
+                document.getElementById('quiz-feedback-banner').classList.add('hidden');
+                document.getElementById('hint-display-container').classList.add('hidden');
+                document.getElementById('matching-feedback').classList.add('hidden');
+                
+                this.hintCount = 0;
+                document.getElementById('quiz-hints-left').innerText = `Hints Used: ${this.hintCount} / 3`;
+                document.getElementById('btn-quiz-hint').disabled = false;
+                document.getElementById('btn-quiz-hint').style.opacity = '1';
+
+                document.getElementById('quiz-world-label').innerText = `${this.activeWorld.name} Quest`;
+                document.getElementById('quiz-progress-text').innerText = `${this.currentQuestionIndex + 1}/${this.quizQuestions.length}`;
+                
+                const percentage = ((this.currentQuestionIndex + 1) / this.quizQuestions.length) * 100;
+                document.getElementById('quiz-progress-bar').style.width = `${percentage}%`;
+
+                const typeBadge = document.getElementById('question-type-badge');
+                typeBadge.innerText = q.type.toUpperCase() + " PRACTICE";
+
+                document.getElementById('question-text').innerText = q.prompt;
+
+                const answersContainer = document.getElementById('quiz-answers-container');
+                answersContainer.innerHTML = '';
+
+                const audioHolder = document.getElementById('listening-audio-holder');
+                if (q.type === 'listening') {
+                    audioHolder.classList.remove('hidden');
+                    setTimeout(() => this.playQuizQuestionVoice(), 400);
+                } else {
+                    audioHolder.classList.add('hidden');
+                }
+
+                if (q.type === 'matching') {
+                    this.renderMatchingQuestPuzzle(q, answersContainer);
+                } else if (q.type === 'blank') {
+                    this.renderBlankInputField(q, answersContainer);
+                } else {
+                    this.renderMultipleChoiceOptions(q, answersContainer);
+                }
+            }
+
+            playQuizQuestionVoice() {
+                const q = this.quizQuestions[this.currentQuestionIndex];
+                if (q.verbRef) {
+                    this.speakText(q.verbRef.phrasal);
+                }
+            }
+
+            renderMultipleChoiceOptions(question, container) {
+                container.className = "grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3 pt-2";
+                
+                question.options.forEach(option => {
+                    const btn = document.createElement('button');
+                    btn.className = "bg-white hover:bg-slate-50 border-2 border-slate-100 hover:border-indigo-300 text-slate-700 font-bold p-3.5 rounded-2xl text-left transition-all flex items-center justify-between group shadow-sm text-xs sm:text-sm";
+                    btn.onclick = () => this.evaluateQuizAnswer(option, btn);
+                    btn.innerHTML = `
+                        <span>${option}</span>
+                        <span class="w-5 h-5 rounded-full border border-slate-300 group-hover:border-indigo-400 flex items-center justify-center text-[10px] text-transparent group-hover:text-indigo-400">
+                            <i class="fa-solid fa-check"></i>
+                        </span>
+                    `;
+                    container.appendChild(btn);
+                });
+            }
+
+            renderBlankInputField(question, container) {
+                container.className = "flex flex-col items-center gap-3 pt-2 w-full";
+                
+                const input = document.createElement('input');
+                input.type = "text";
+                input.id = "quiz-blank-input";
+                input.placeholder = `Type the missing phrasal verb...`;
+                input.className = "w-full bg-slate-50 border-2 border-slate-200 rounded-2xl px-4 py-3 text-center text-sm sm:text-base font-bold text-slate-800 focus:outline-none focus:border-indigo-500 transition-all shadow-inner";
+                
+                const btnSubmit = document.createElement('button');
+                btnSubmit.className = "btn-3d-indigo bg-indigo-600 hover:bg-indigo-700 text-white font-extrabold px-6 py-3 rounded-2xl shadow-lg transition-all w-full text-xs sm:text-sm";
+                btnSubmit.innerText = "Check My Answer";
+                btnSubmit.onclick = () => {
+                    const val = input.value.trim().toLowerCase();
+                    this.evaluateQuizAnswer(val, btnSubmit);
+                };
+
+                input.addEventListener('keypress', (e) => {
+                    if (e.key === 'Enter') {
+                        btnSubmit.click();
+                    }
+                });
+
+                container.appendChild(input);
+                container.appendChild(btnSubmit);
+                
+                setTimeout(() => input.focus(), 200);
+            }
+
+            renderMatchingQuestPuzzle(question, container) {
+                container.className = "grid grid-cols-2 gap-3 pt-2 w-full";
+                document.getElementById('matching-feedback').classList.remove('hidden');
+
+                const shuffledVerbs = this.shuffleArray(question.verbs);
+                const shuffledMeanings = this.shuffleArray(question.meanings);
+
+                const leftCol = document.createElement('div');
+                leftCol.className = "flex flex-col gap-2.5";
+                
+                const rightCol = document.createElement('div');
+                rightCol.className = "flex flex-col gap-2.5";
+
+                shuffledVerbs.forEach(verb => {
+                    const card = document.createElement('button');
+                    card.className = "match-verb-btn bg-white hover:bg-indigo-50 border-2 border-slate-100 hover:border-indigo-300 text-slate-700 text-xs font-bold p-3 rounded-2xl text-left transition-all shadow-sm";
+                    card.innerText = verb;
+                    card.onclick = () => this.handleMatchLeftClick(verb, card);
+                    leftCol.appendChild(card);
+                });
+
+                shuffledMeanings.forEach(meaning => {
+                    const card = document.createElement('button');
+                    card.className = "match-meaning-btn bg-white hover:bg-emerald-50 border-2 border-slate-100 hover:border-emerald-300 text-slate-600 text-xs font-semibold p-3 rounded-2xl text-left transition-all shadow-sm min-h-[3.5rem] flex items-center";
+                    card.innerText = meaning;
+                    card.onclick = () => this.handleMatchRightClick(meaning, card, question);
+                    rightCol.appendChild(card);
+                });
+
+                container.appendChild(leftCol);
+                container.appendChild(rightCol);
+            }
+
+            handleMatchLeftClick(verb, element) {
+                document.querySelectorAll('.match-verb-btn').forEach(b => {
+                    b.classList.remove('border-indigo-500', 'bg-indigo-50');
+                    b.classList.add('border-slate-100');
+                });
+
+                this.matchSelectedVerb = verb;
+                this.matchSelectedVerbElement = element;
+                
+                element.classList.remove('border-slate-100');
+                element.classList.add('border-indigo-500', 'bg-indigo-50');
+            }
+
+            handleMatchRightClick(meaning, element, question) {
+                if (!this.matchSelectedVerb) {
+                    this.showToast("Choose a phrasal verb on the left column first!", "bg-amber-500");
+                    return;
+                }
+
+                const expectedMeaning = question.correctMap[this.matchSelectedVerb];
+                
+                if (expectedMeaning === meaning) {
+                    this.matchSelectedVerbElement.classList.add('opacity-40', 'pointer-events-none', 'bg-emerald-50', 'border-emerald-500');
+                    element.classList.add('opacity-40', 'pointer-events-none', 'bg-emerald-50', 'border-emerald-500');
+                    
+                    this.matchSelectedVerb = null;
+                    this.matchSelectedVerbElement = null;
+
+                    const matchedCount = document.querySelectorAll('.match-verb-btn.opacity-40').length;
+                    if (matchedCount === question.verbs.length) {
+                        document.getElementById('matching-feedback').classList.add('hidden');
+                        this.evaluateQuizAnswer(true, element);
+                    }
+                } else {
+                    Sound.playIncorrect();
+                    this.showToast("Incorrect pairing. Try matching another one!", "bg-rose-500");
+                    this.matchSelectedVerbElement.classList.remove('border-indigo-500', 'bg-indigo-50');
+                    this.matchSelectedVerbElement.classList.add('border-slate-100');
+                    this.matchSelectedVerb = null;
+                    this.matchSelectedVerbElement = null;
+                }
+            }
+
+            requestHint() {
+                const q = this.quizQuestions[this.currentQuestionIndex];
+                if (this.hintCount >= 3) {
+                    this.showToast("You used all hints for this question!", "bg-slate-700");
+                    return;
+                }
+
+                this.hintCount++;
+                document.getElementById('quiz-hints-left').innerText = `Hints Used: ${this.hintCount} / 3`;
+
+                const hintContainer = document.getElementById('hint-display-container');
+                const textDisplay = document.getElementById('hint-text-display');
+                
+                hintContainer.classList.remove('hidden');
+
+                if (q.verbRef) {
+                    const hintText = q.verbRef.hints[this.hintCount - 1] || "Read the options closely!";
+                    textDisplay.innerHTML = `<strong>Stage ${this.hintCount} Clue:</strong> ${hintText}`;
+                } else {
+                    textDisplay.innerHTML = "Reflect carefully on the learning context of this world.";
+                }
+
+                if (this.hintCount === 3) {
+                    document.getElementById('btn-quiz-hint').disabled = true;
+                    document.getElementById('btn-quiz-hint').style.opacity = '0.5';
+                }
+            }
+
+            evaluateQuizAnswer(selectedValue, sourceElement) {
+                const q = this.quizQuestions[this.currentQuestionIndex];
+                const banner = document.getElementById('quiz-feedback-banner');
+                const title = document.getElementById('feedback-title');
+                const xpReward = document.getElementById('feedback-xp-reward');
+                const explanation = document.getElementById('feedback-explanation');
+                const iconContainer = document.getElementById('feedback-icon');
+
+                // Freeze all interactive buttons to prevent duplicate submission spamming
+                document.querySelectorAll('#quiz-answers-container button').forEach(b => {
+                    b.disabled = true;
+                });
+                const blankInput = document.getElementById('quiz-blank-input');
+                if (blankInput) blankInput.disabled = true;
+
+                this.totalQuestionsAttempted++;
+
+                let isCorrect = false;
+                if (q.type === 'matching') {
+                    isCorrect = selectedValue === true;
+                } else if (q.type === 'blank') {
+                    isCorrect = selectedValue.trim().toLowerCase() === q.correct.trim().toLowerCase();
+                } else {
+                    isCorrect = selectedValue === q.correct;
+                }
+
+                banner.classList.remove('hidden');
+
+                if (isCorrect) {
+                    this.correctAnswersCount++;
+                    this.addXP(15);
+                    this.incrementStreak();
+                    Sound.playCorrect();
+
+                    banner.className = "bg-emerald-50 rounded-2xl border-2 border-emerald-200 p-4 sm:p-5 space-y-3 sm:space-y-4 animate-slide-up";
+                    title.className = "heading-font text-base sm:text-lg font-bold text-emerald-800";
+                    title.innerText = "Awesome! That's correct.";
+                    xpReward.innerText = "+15 XP Added To Profile";
+                    xpReward.className = "text-[10px] sm:text-xs font-bold text-emerald-600 uppercase tracking-widest";
+                    iconContainer.className = "bg-emerald-500 text-white p-2 rounded-full flex items-center justify-center shadow-md";
+                    iconContainer.innerHTML = '<i class="fa-solid fa-circle-check text-lg"></i>';
+                    
+                    explanation.innerText = q.verbRef ? 
+                        `"${q.verbRef.phrasal}" means: "${q.verbRef.meaning}". Example: ${q.verbRef.example}` : 
+                        "You mastered this interactive matching challenge perfectly!";
+                } else {
+                    Sound.playIncorrect();
+                    
+                    // Automatically append to revision "Practice Box"
+                    if (q.verbRef && !this.state.incorrectVerbs.includes(q.verbRef.phrasal)) {
+                        this.state.incorrectVerbs.push(q.verbRef.phrasal);
+                        this.saveToStorage();
+                    }
+
+                    banner.className = "bg-rose-50 rounded-2xl border-2 border-rose-200 p-4 sm:p-5 space-y-3 sm:space-y-4 animate-slide-up";
+                    title.className = "heading-font text-base sm:text-lg font-bold text-rose-800";
+                    title.innerText = "Keep Trying! Incorrect.";
+                    xpReward.innerText = "0 XP (Saved to your Practice Box)";
+                    xpReward.className = "text-[10px] sm:text-xs font-bold text-rose-500 uppercase tracking-widest";
+                    iconContainer.className = "bg-rose-500 text-white p-2 rounded-full flex items-center justify-center shadow-md";
+                    iconContainer.innerHTML = '<i class="fa-solid fa-circle-xmark text-lg"></i>';
+
+                    explanation.innerText = q.verbRef ? 
+                        `The correct choice is: "${q.correct}". Remember, "${q.verbRef.phrasal}" means: "${q.verbRef.meaning}".` :
+                        "Practice makes perfect. Keep matching definitions to learn.";
+                }
+            }
+
+            advanceQuiz() {
+                if (this.currentQuestionIndex < this.quizQuestions.length - 1) {
+                    this.currentQuestionIndex++;
+                    this.renderActiveQuizQuestion();
+                } else {
+                    this.concludeQuestSession();
+                }
+            }
+
+            concludeQuestSession() {
+                const bonusPoints = this.correctAnswersCount * 20;
+                this.addXP(bonusPoints);
+                
+                if (!this.state.completedWorlds.includes(this.activeWorld.id)) {
+                    this.state.completedWorlds.push(this.activeWorld.id);
+                }
+
+                // If study outcome is excellent, add verbs to mastered list
+                if (this.correctAnswersCount >= 8) {
+                    this.activeWorld.verbs.forEach(v => {
+                        if (!this.state.masteredVerbs.includes(v.phrasal)) {
+                            this.state.masteredVerbs.push(v.phrasal);
+                        }
+                    });
+                }
+                this.saveToStorage();
+
+                this.showToast(`🏆 Quest complete! You scored ${this.correctAnswersCount}/10 and earned +${bonusPoints} Bonus XP!`, "bg-gradient-to-r from-amber-400 to-orange-500");
+                this.navigateTo('map');
+            }
+
+            showExitQuizModal() {
+                document.getElementById('modal-exit').classList.remove('hidden');
+            }
+
+            hideExitQuizModal() {
+                document.getElementById('modal-exit').classList.add('hidden');
+            }
+
+            exitQuizConfirmed() {
+                this.hideExitQuizModal();
+                this.navigateTo('map');
+            }
+
+            // ANALYTICS & DASHBOARD WRITER
+            renderDashboard() {
+                document.getElementById('dash-stat-level').innerText = this.state.level;
+                document.getElementById('dash-stat-xp').innerText = this.state.xp;
+                document.getElementById('dash-stat-streak').innerText = this.state.streak;
+
+                const accuracy = this.totalQuestionsAttempted > 0 ? 
+                    Math.round((this.correctAnswersCount / this.totalQuestionsAttempted) * 100) : 100;
+                document.getElementById('dash-stat-accuracy').innerText = `${accuracy}%`;
+
+                const completedCount = this.state.completedWorlds.length;
+                document.getElementById('dash-completed-worlds').innerText = completedCount;
+                const worldsPercentage = (completedCount / 6) * 100;
+                document.getElementById('dash-worlds-progress-bar').style.width = `${worldsPercentage}%`;
+
+                const masteredCount = this.state.masteredVerbs.length;
+                document.getElementById('dash-mastered-count').innerText = masteredCount;
+                const masteredPercentage = (masteredCount / 90) * 100;
+                document.getElementById('dash-mastered-progress-bar').style.width = `${masteredPercentage}%`;
+
+                const nextLevelXP = this.state.level * 150;
+                const prevLevelXP = (this.state.level - 1) * 150;
+                const currentLevelProgressXP = this.state.xp - prevLevelXP;
+                const levelPercentage = (currentLevelProgressXP / 150) * 100;
+                document.getElementById('dash-level-bar').style.width = `${levelPercentage}%`;
+
+                this.renderBadges();
+            }
+
+            renderBadges() {
+                const badgesContainer = document.getElementById('badges-container');
+                badgesContainer.innerHTML = '';
+
+                const milestones = [
+                    { id: 'b1', name: 'Quest Novice', desc: 'Reach 100 XP to qualify', xpReq: 100, icon: 'fa-baby-carriage', bg: 'from-slate-400 to-slate-500' },
+                    { id: 'b2', name: 'Streak Pro', desc: 'Secure a 3-day active streak', streakReq: 3, icon: 'fa-fire-alt', bg: 'from-orange-400 to-amber-500' },
+                    { id: 'b3', name: 'Explorer', desc: 'Unlock World 3 completely', worldReq: 3, icon: 'fa-compass', bg: 'from-sky-400 to-blue-500' },
+                    { id: 'b4', name: 'Master Mind', desc: 'Maintain 80%+ accuracy ratings', accReq: 80, icon: 'fa-graduation-cap', bg: 'from-emerald-400 to-teal-500' },
+                    { id: 'b5', name: 'Super Scholar', desc: 'Unlock World 5 completely', worldReq: 5, icon: 'fa-briefcase', bg: 'from-rose-400 to-pink-500' },
+                    { id: 'b6', name: 'Sage Scholar', desc: 'Earn 1500 XP to master', xpReq: 1500, icon: 'fa-crown', bg: 'from-violet-500 to-fuchsia-600' }
+                ];
+
+                milestones.forEach(badge => {
+                    let unlocked = false;
+                    const accuracy = this.totalQuestionsAttempted > 0 ? (this.correctAnswersCount / this.totalQuestionsAttempted) * 100 : 100;
+                    
+                    if (badge.xpReq && this.state.xp >= badge.xpReq) unlocked = true;
+                    if (badge.streakReq && this.state.streak >= badge.streakReq) unlocked = true;
+                    if (badge.worldReq && this.state.completedWorlds.includes(badge.worldReq - 1)) unlocked = true;
+                    if (badge.accReq && accuracy >= badge.accReq && this.totalQuestionsAttempted >= 5) unlocked = true;
+
+                    const badgeCard = document.createElement('div');
+                    badgeCard.className = `p-4 rounded-2xl border-2 flex flex-col items-center text-center justify-between space-y-2 transition-all ${unlocked ? 'border-slate-100 bg-white shadow-sm' : 'border-slate-200 bg-slate-50/50 grayscale opacity-60'}`;
+                    
+                    badgeCard.innerHTML = `
+                        <div class="bg-gradient-to-r ${badge.bg} text-white p-3 rounded-full shadow">
+                            <i class="fa-solid ${badge.icon} text-sm"></i>
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-[11px] text-slate-800 leading-tight">${badge.name}</h4>
+                            <p class="text-[9px] text-slate-400 mt-0.5 leading-snug">${badge.desc}</p>
+                        </div>
+                        <span class="text-[8px] font-extrabold uppercase px-2 py-0.5 rounded-full ${unlocked ? 'bg-emerald-50 text-emerald-600' : 'bg-slate-100 text-slate-400'}">
+                            ${unlocked ? 'Unlocked' : 'Locked'}
+                        </span>
+                    `;
+                    badgesContainer.appendChild(badgeCard);
+                });
+            }
+
+            renderReviewSection() {
+                const count = this.state.incorrectVerbs.length;
+                document.getElementById('review-counter').innerText = count;
+
+                const emptyState = document.getElementById('review-empty-state');
+                const listContainer = document.getElementById('review-list-container');
+                const cardsGrid = document.getElementById('review-cards-grid');
+
+                if (count === 0) {
+                    emptyState.classList.remove('hidden');
+                    listContainer.classList.add('hidden');
+                } else {
+                    emptyState.classList.add('hidden');
+                    listContainer.classList.remove('hidden');
+                    cardsGrid.innerHTML = '';
+
+                    this.state.incorrectVerbs.forEach(phrasalKey => {
+                        let matchedVerb = null;
+                        WORLDS_DATABASE.forEach(w => {
+                            const found = w.verbs.find(v => v.phrasal.toLowerCase() === phrasalKey.toLowerCase());
+                            if (found) matchedVerb = found;
+                        });
+
+                        if (matchedVerb) {
+                            const card = document.createElement('div');
+                            card.className = "bg-white rounded-2xl p-4 sm:p-5 border-2 border-slate-100 shadow-sm space-y-3 relative overflow-hidden";
+                            
+                            card.innerHTML = `
+                                <div class="flex justify-between items-start gap-2">
+                                    <div>
+                                        <h4 class="heading-font text-lg font-bold text-slate-800 leading-tight">${matchedVerb.phrasal}</h4>
+                                        <p class="text-xs text-slate-400 font-mono">${matchedVerb.pronunciation}</p>
+                                    </div>
+                                    <div class="flex gap-1.5 shrink-0">
+                                        <button onclick="app.speakText('${matchedVerb.phrasal}')" class="bg-slate-50 hover:bg-slate-100 border border-slate-200 text-slate-600 p-2 rounded-xl transition-all" title="Listen Pronunciation">
+                                            <i class="fa-solid fa-volume-high text-xs"></i>
+                                        </button>
+                                        <button onclick="app.removeVerbFromPracticeDeck('${matchedVerb.phrasal}')" class="bg-emerald-50 hover:bg-emerald-100 text-emerald-600 border border-emerald-200 px-3 py-1.5 rounded-xl text-xs font-bold transition-all" title="Remove because I mastered it">
+                                            <i class="fa-solid fa-check"></i> Mastered
+                                        </button>
+                                    </div>
+                                </div>
+                                <hr class="border-slate-50">
+                                <div>
+                                    <span class="text-[10px] font-bold text-slate-400 uppercase tracking-widest block">Meaning</span>
+                                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">${matchedVerb.meaning}</p>
+                                </div>
+                                <div class="bg-indigo-50/50 p-2.5 sm:p-3 rounded-xl border border-indigo-100/30">
+                                    <span class="text-[10px] font-bold text-indigo-500 uppercase tracking-widest block">B1 Scenario Example</span>
+                                    <p class="text-xs text-slate-600 italic mt-0.5 leading-relaxed">"${matchedVerb.example}"</p>
+                                </div>
+                            `;
+                            cardsGrid.appendChild(card);
+                        }
+                    });
+                }
+            }
+
+            removeVerbFromPracticeDeck(phrasalKey) {
+                this.state.incorrectVerbs = this.state.incorrectVerbs.filter(v => v.toLowerCase() !== phrasalKey.toLowerCase());
+                this.addXP(10);
+                this.saveToStorage();
+                
+                this.renderReviewSection();
+                this.showToast(`Cleared "${phrasalKey}"! +10 XP awarded!`, "bg-emerald-500");
+            }
+
+            // Custom non-alert modal routines
+            showResetProgressModal() {
+                document.getElementById('modal-reset').classList.remove('hidden');
+            }
+
+            hideResetProgressModal() {
+                document.getElementById('modal-reset').classList.add('hidden');
+            }
+
+            confirmResetGameProgress() {
+                this.hideResetProgressModal();
+                this.state = {
+                    xp: 0,
+                    level: 1,
+                    streak: 0,
+                    lastActiveDate: null,
+                    completedWorlds: [],
+                    masteredVerbs: [],
+                    incorrectVerbs: []
+                };
+                this.saveToStorage();
+                this.navigateTo('map');
+                this.showToast("Your English training progress has been completely reset.", "bg-slate-700");
+            }
+        }
+
+        // BOOTSTRAPPING THE APPLICATION INSTANCE
+        let app;
+        window.onload = function() {
+            app = new PhrasalQuestApp();
+        };
+    </script>
+</body>
+</html>
